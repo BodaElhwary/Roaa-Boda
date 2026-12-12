@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roaa & Boda ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff4d6d;
+            --primary-light: #ff8fa3;
+            --rose-soft: #ffc2d1;
+            --gold: #ffd166;
+            --bg-romantic: radial-gradient(circle at top right, #3b0d24 0%, #1c0714 48%, #0e0512 100%);
+            --glass: rgba(255, 240, 245, 0.06);
+            --glass-border: rgba(255, 182, 193, 0.25);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: var(--bg-romantic);
+            color: #fff5f7;
+            min-height: 100vh;
+            font-family: 'Cairo', sans-serif;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* علامة مائية متكررة باسم Roaa & Boda */
+        .watermark-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+            gap: 48px;
+            padding: 30px;
+            opacity: 0.085;
+            user-select: none;
+        }
+
+        .watermark-item {
+            font-family: 'Aref Ruqaa', 'Amiri', serif;
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: #ffb3c6;
+            transform: rotate(-24deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            white-space: nowrap;
+        }
+
+        /* ورود وقلوب متحركة في الخلفية */
+        .floating-elements {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 2;
+            overflow: hidden;
+        }
+
+        .float-item {
+            position: absolute;
+            bottom: -45px;
+            animation: floatUp linear infinite;
+            filter: drop-shadow(0 0 10px rgba(255, 77, 109, 0.45));
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0.75);
+                opacity: 0;
+            }
+            15% { opacity: 0.85; }
+            85% { opacity: 0.85; }
+            100% {
+                transform: translateY(-112vh) rotate(360deg) scale(1.25);
+                opacity: 0;
+            }
+        }
+
+        /* حاوية الشاشات */
+        .page-wrapper {
+            position: relative;
+            z-index: 5;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 32px 16px;
+        }
+
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            padding: 36px 26px;
+            width: 100%;
+            max-width: 720px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), inset 0 0 28px rgba(255, 77, 109, 0.08);
+        }
+
+        .brand-header {
+            text-align: center;
+            margin-bottom: 18px;
+        }
+
+        .brand-badge {
+            font-family: 'Aref Ruqaa', 'Amiri', serif;
+            font-size: 1.65rem;
+            font-weight: 700;
+            color: var(--rose-soft);
+            text-shadow: 0 0 16px rgba(255, 77, 109, 0.6);
+            display: inline-block;
+            padding: 4px 18px;
+            border-radius: 999px;
+            background: rgba(255, 77, 109, 0.12);
+            border: 1px solid rgba(255, 194, 209, 0.25);
+        }
+
+        /* الشاشة الأولى: القصيدة والرسالة المزخرفة */
+        #screen-intro {
+            display: block;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .intro-top-ornament {
+            text-align: center;
+            font-size: 1.5rem;
+            letter-spacing: 8px;
+            margin-bottom: 10px;
+            color: var(--rose-soft);
+        }
+
+        .calligraphy-box {
+            background: rgba(15, 4, 11, 0.42);
+            border: 1px solid rgba(255, 182, 193, 0.2);
+            border-right: 4px solid var(--primary);
+            border-radius: 22px;
+            padding: 26px 22px;
+            font-family: 'Aref Ruqaa', 'Amiri', serif;
+            font-size: 1.42rem;
+            line-height: 2.25;
+            color: #fff0f5;
+            text-align: right;
+            white-space: pre-line;
+            min-height: 360px;
+            box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.35);
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 2.5px;
+            height: 1.25em;
+            background: var(--rose-soft);
+            vertical-align: middle;
+            margin-right: 2px;
+            animation: blink 0.85s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        .intro-actions {
+            margin-top: 26px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .btn-next {
+            background: linear-gradient(45deg, #ff4d6d, #c9184a);
+            color: #fff;
+            border: none;
+            padding: 14px 38px;
+            border-radius: 16px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 10px 26px rgba(255, 77, 109, 0.42);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .btn-next:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 14px 32px rgba(255, 77, 109, 0.58);
+        }
+
+        /* الشاشة الثانية: إدخال الباسوورد */
+        #screen-password {
+            display: none;
+            max-width: 450px;
+            text-align: center;
+            animation: fadeIn 0.7s ease;
+        }
+
+        .lock-icon {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            display: block;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        #screen-password h2 {
+            font-family: 'Amiri', serif;
+            font-size: 1.9rem;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+
+        #screen-password p {
+            font-size: 0.95rem;
+            color: #e7cfd7;
+            margin-bottom: 22px;
+        }
+
+        .input-wrapper {
+            position: relative;
+            margin-bottom: 16px;
+        }
+
+        input[type="password"], input[type="text"] {
+            width: 100%;
+            padding: 14px 46px 14px 16px;
+            border-radius: 14px;
+            border: 1px solid var(--glass-border);
+            background: rgba(0, 0, 0, 0.38);
+            color: #fff;
+            font-size: 1.15rem;
+            text-align: center;
+            letter-spacing: 2px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 18px rgba(255, 77, 109, 0.38);
+        }
+
+        .toggle-pass {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            font-size: 1.15rem;
+            opacity: 0.8;
+        }
+
+        .error-msg {
+            color: #ff9ebb;
+            font-size: 0.9rem;
+            margin-top: 12px;
+            display: none;
+        }
+
+        .btn-back-link {
+            margin-top: 16px;
+            background: transparent;
+            border: none;
+            color: var(--rose-soft);
+            font-size: 0.9rem;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        /* الشاشة الثالثة: الهدية والأغنية والرسالة والصور */
+        #screen-gift {
+            display: none;
+            text-align: center;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .special-date {
+            display: inline-block;
+            background: rgba(255, 77, 109, 0.18);
+            border: 1px solid rgba(255, 143, 163, 0.35);
+            color: var(--primary-light);
+            padding: 6px 18px;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            margin-bottom: 14px;
+        }
+
+        .header-title {
+            font-family: 'Amiri', serif;
+            font-size: 2.15rem;
+            color: #fff;
+            margin-bottom: 22px;
+            text-shadow: 0 2px 16px rgba(255, 77, 109, 0.45);
+        }
+
+        .music-player-card {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--glass-border);
+            border-radius: 18px;
+            padding: 14px 18px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .song-info {
+            text-align: right;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .disc-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--primary), #800f2f);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .disc-spinning {
+            animation: spin 4s linear infinite;
+        }
+
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+
+        .song-details h4 {
+            font-size: 1rem;
+            color: #fff;
+            margin-bottom: 2px;
+        }
+
+        .song-details span {
+            font-size: 0.8rem;
+            color: var(--primary-light);
+        }
+
+        .play-btn {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: 0.3s;
+            flex-shrink: 0;
+        }
+
+        .play-btn:hover {
+            background: #e01e5a;
+            transform: scale(1.04);
+        }
+
+        .message-box {
+            background: rgba(0, 0, 0, 0.32);
+            padding: 24px 20px;
+            border-radius: 20px;
+            border-right: 4px solid var(--primary);
+            text-align: right;
+            line-height: 2;
+            font-size: 1.05rem;
+            color: #fdf2f5;
+            min-height: 180px;
+            margin-bottom: 30px;
+            white-space: pre-line;
+        }
+
+        .gallery-header {
+            margin-bottom: 18px;
+        }
+
+        .gallery-header h3 {
+            font-size: 1.35rem;
+            color: var(--primary-light);
+            margin-bottom: 4px;
+        }
+
+        .gallery-header p {
+            font-size: 0.85rem;
+            color: #cbb6be;
+        }
+
+        .memories-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        .memory-card {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--glass-border);
+            aspect-ratio: 3 / 4;
+            cursor: pointer;
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .memory-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .memory-card:hover img {
+            transform: scale(1.07);
+        }
+
+        .memory-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(26, 9, 20, 0.85) 0%, transparent 50%);
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding: 12px;
+            opacity: 0;
+            transition: 0.3s;
+        }
+
+        .memory-card:hover .memory-overlay {
+            opacity: 1;
+        }
+
+        .memory-overlay span {
+            font-size: 0.85rem;
+            color: #fff;
+        }
+
+        .footer-signature {
+            margin-top: 10px;
+            padding-top: 16px;
+            border-top: 1px solid var(--glass-border);
+            font-family: 'Aref Ruqaa', 'Amiri', serif;
+            font-size: 1.3rem;
+            color: var(--rose-soft);
+        }
+
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 4, 12, 0.92);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .lightbox img {
+            max-width: 95%;
+            max-height: 85vh;
+            border-radius: 16px;
+            border: 2px solid var(--primary-light);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: 2rem;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 520px) {
+            .glass-card { padding: 26px 16px; }
+            .calligraphy-box { font-size: 1.25rem; line-height: 2.15; padding: 20px 16px; }
+            .header-title { font-size: 1.8rem; }
+            .music-player-card { flex-direction: column; text-align: center; }
+            .song-info { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- علامة مائية باسم Roaa & Boda -->
+    <div class="watermark-layer" id="watermark-layer"></div>
+
+    <!-- ورود وقلوب متحركة -->
+    <div class="floating-elements" id="floating-bg"></div>
+
+    <!-- ملف الأغنية -->
+    <audio id="bg-music" loop>
+        <source src="maksab-omry.m4a" type="audio/mp4">
+    </audio>
+
+    <div class="page-wrapper">
+        <!-- الشاشة الأولى: كلام مزخرف يكتب حرف بحرف + زرار Next -->
+        <div class="glass-card" id="screen-intro">
+            <div class="brand-header">
+                <div class="brand-badge">Roaa & Boda ❤️🌹</div>
+            </div>
+            <div class="intro-top-ornament">🌹 ❤️ ✨ ❤️ 🌹</div>
+
+            <div class="calligraphy-box">
+                <span id="intro-typed"></span><span class="cursor" id="intro-cursor"></span>
+            </div>
+
+            <div class="intro-actions">
+                <button class="btn-next" onclick="goToPasswordScreen()">Next ➔</button>
+            </div>
+        </div>
+
+        <!-- الشاشة الثانية: إدخال الباسوورد -->
+        <div class="glass-card" id="screen-password">
+            <div class="brand-header">
+                <div class="brand-badge">Roaa & Boda ❤️</div>
+            </div>
+            <div class="lock-icon">💌</div>
+            <h2>هدية خاصة لـ رؤى</h2>
+            <p>اكتبي كلمة السر عشان تفتحي بقية الهدية</p>
+            <div class="input-wrapper">
+                <input type="password" id="password-input" placeholder="كلمة السر...">
+                <span class="toggle-pass" onclick="togglePasswordVisibility()">👁️</span>
+            </div>
+            <button class="btn-next" style="width: 100%;" onclick="checkPassword()">افتحي الهدية ✨</button>
+            <p class="error-msg" id="error-msg">كلمة السر مش مظبوطة، جربي تاني يا رؤى 🌹</p>
+            <button class="btn-back-link" onclick="goToIntroScreen()">العودة للكلام الأول</button>
+        </div>
+
+        <!-- الشاشة الثالثة: الهدية والأغنية والرسالة والصور -->
+        <div class="glass-card" id="screen-gift">
+            <div class="brand-header">
+                <div class="brand-badge">Roaa & Boda ❤️</div>
+            </div>
+            <div class="special-date">✨ بداية حكايتنا: 2 ديسمبر ✨</div>
+            <h1 class="header-title">إلى أجمل صدفة في عمري.. رؤى ❤️</h1>
+
+            <div class="music-player-card">
+                <div class="song-info">
+                    <div class="disc-icon" id="disc">🎵</div>
+                    <div class="song-details">
+                        <h4>مكسب عمري إني قابلتك</h4>
+                        <span id="song-status">اضغطي على تشغيل واسمعيها وإنتي بتقري ❤️</span>
+                    </div>
+                </div>
+                <button class="play-btn" id="play-pause-btn" onclick="toggleMusic()">
+                    <span id="btn-icon">▶️</span>
+                    <span id="btn-text">تشغيل الأغنية</span>
+                </button>
+            </div>
+
+            <div class="message-box">
+                <span id="gift-typed-message"></span><span class="cursor" id="gift-cursor"></span>
+            </div>
+
+            <div class="gallery-header">
+                <h3>🌹 لقطات بتوصف إحساسي معاكي</h3>
+                <p>اضغطي على أي صورة عشان تشوفيها كاملة</p>
+            </div>
+
+            <div class="memories-grid">
+                <div class="memory-card" onclick="openLightbox('pic1.jpg')"><img src="pic1.jpg" alt="ذكرى 1"><div class="memory-overlay"><span>❤️ 1</span></div></div>
+                <div class="memory-card" onclick="openLightbox('pic2.jpg')"><img src="pic2.jpg" alt="ذكرى 2"><div class="memory-overlay"><span>🌹 2</span></div></div>
+                <div class="memory-card" onclick="openLightbox('pic3.jpg')"><img src="pic3.jpg" alt="ذكرى 3"><div class="memory-overlay"><span>✨ 3</span></div></div>
+                <div class="memory-card" onclick="openLightbox('pic4.jpg')"><img src="pic4.jpg" alt="ذكرى 4"><div class="memory-overlay"><span>💫 4</span></div></div>
+                <div class="memory-card" onclick="openLightbox('pic5.jpg')"><img src="pic5.jpg" alt="ذكرى 5"><div class="memory-overlay"><span>🌙 5</span></div></div>
+                <div class="memory-card" onclick="openLightbox('pic6.jpg')"><img src="pic6.jpg" alt="ذكرى 6"><div class="memory-overlay"><span>🎶 6</span></div></div>
+                <div class="memory-card" onclick="openLightbox('pic7.jpg')"><img src="pic7.jpg" alt="ذكرى 7"><div class="memory-overlay"><span>💕 7</span></div></div>
+                <div class="memory-card" onclick="openLightbox('pic8.jpg')"><img src="pic8.jpg" alt="ذكرى 8"><div class="memory-overlay"><span>🌷 8</span></div></div>
+                <div class="memory-card" onclick="openLightbox('pic9.jpg')"><img src="pic9.jpg" alt="ذكرى 9"><div class="memory-overlay"><span>🤍 9</span></div></div>
+                <div class="memory-card" onclick="openLightbox('pic10.jpg')"><img src="pic10.jpg" alt="ذكرى 10"><div class="memory-overlay"><span>♾️ 10</span></div></div>
+            </div>
+
+            <div class="footer-signature">Roaa & Boda — Forever & Always ♾️❤️</div>
+        </div>
+    </div>
+
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <span class="lightbox-close">&times;</span>
+        <img id="lightbox-img" src="" alt="صورة مكبرة">
+    </div>
+
+    <script>
+        const SECRET_PASSWORD = "Roaa";
+
+        const INTRO_TEXT = `هدية بسيطة إلى رفيقة الدرب، وحبيبة الروح، وملاذ القلب، وشريكة العمر، ومن اختارها قلبي من بين الآلاف ❤️✨
+
+منذ أن أشرق اسمكِ في أيامي، والقلب يجد في قربكِ طمأنينةً لا تشبهها طمأنينة، وكأنّكِ السكينة التي تهبط على الروح حين يتعِبها الضجيج، والواحة الدافئة التي أأوي إليها كلما اشتدت الرياح. لم تكوني مجرد عابرٍ جميل في طريقي، بل صرتِ المعنى الذي يضيء التفاصيل الصغيرة، والنبض الذي يجعل للوقت قيمةً وللأيام مذاقًا أرقّ وأجمل.
+
+يا مَن سكنتِ الفؤاد بلا استئذان، واستقرّ طيفُكِ في الوجدان حتى غدا حضورُكِ عيدًا، وغيابُكِ شوقًا يفتّش عنكِ في كل زاوية. في عينيكِ حكايةٌ لا تُملّ، وفي صوتكِ همسٌ يردّ إلى القلب اتزانه، وفي حنانكِ أمانٌ يجعلني أؤمن أن الله حين يريد أن يكرِم إنسانًا، يضع في دربه قلبًا نقيًا مثلكِ.
+
+ومن أبيات الشعر إليكِ:
+سكنتِ فؤادي والعيونُ شواهدُ ** بأنّكِ نورُ العمرِ والقلبُ واجدُ
+تخيرتُكِ من بينِ ألفٍ ومثلِهم ** فكنتِ التي تهوى وتصبو القصائدُ
+إذا غبتِ عن عيني فطيفُكِ حاضرٌ ** وإن جئتِ فالآمالُ والودُّ زائدُ
+أنتِ الملاذُ إذا استبدّتْ لوعةٌ ** وأنتِ الأمانُ والرفيقُ المساندُ
+
+قصيدة صغيرة من القلب إلى «رؤى»:
+يا رفيقةَ الدربِ الذي أزهَرْ ** بكِ صارَ ليلُ العمرِ كالسَّحَرْ
+يا حبيبةَ الرّوحِ التي سكنتْ ** نبضي، فصارَ الحبُّ كالمطرْ
+أنتِ الملاذُ إذا الدّنا عصفتْ ** وأنتِ شريكةُ العمرِ في الأثرْ
+من بينِ آلافِ العيونِ رأتْ ** عيني جمالَكِ، فاستوى القَدَرْ
+يا «رؤى» التي في القلبِ منزلُها ** باقٍ، وإنْ مرّتْ بنا العُصَرْ
+مهما تباعدتِ الخطى وتغيّرتْ ** صورُ الحياةِ، فحبُّكِ الأثَرْ
+ستظلّينَ في وجدانيَ نغمةً ** تشدو بها الأرواحُ والسِّحَرْ
+يا مَن ملكتِ القلبَ عن جدارةٍ ** وبقيتِ في روحي هي الظّفَرْ ❤️🌹✨`;
+
+        const GIFT_MESSAGE = `دي حاجة بسيطة حبيت أقدمهالك ❤️
+
+من يوم 2 ديسمبر والدنيا في عيني خدت شكل تاني خالص، شكل أهدى وأحلى وأحنّ بكتير 🌟💫. اليوم ده مش مجرد تاريخ عادي في السنة، ده اليوم اللي حسيت فيه إن قلبي لقى الحتة اللي كانت ناقصاه، واليوم اللي بدأت فيه أحلى حكاية ممكن تحصل لحد في حياته ❤️📖✨.
+
+أنتِ يا رؤى مش بس حبيبتي، أنتِ راحتي وأماني والونس اللي برجع له لما الدنيا بتبقى تقيلة أو مليانة دوشة 🤍🫂. فيكي طيبة وحنية بتخليني وأنا معاكي حاسس إن كل حاجة تمام، وإن في حد بجد شايفني وفاهمني وحاسس بيا من غير ما أحتاج أشرح كتير 🌸💕.
+
+بحب فيكِ كل تفصيلة صغيرة بتيجي منك من غير قصد؛ بحب ضحكتك اللي بتغير مودي في ثانية، وبحب صوتك اللي بيطمني، وبحب إحساس إن وجودك جنبي بيخلي أي يوم عادي يلمع ويبقى ليه معنى ✨😊💖. كل يوم بيعدي من بعد 2 ديسمبر بيزود حبي ليكي وبيأكد لي إنك أحلى حاجة ربنا كتبها لي 🙏🌹.
+
+نفسي نفضل دايمًا لبعض نفس السند ونفس القلب الصافي اللي بيحب بجد، نفسي نعدي سوا أي أيام جاية وإيدينا في إيد بعض، نفرح سوا ونطمن بعض دايمًا مهما كانت الظروف 🥰🤍♾️. مهما الوقت يمشي ومهما يحصل، هتفضلي أنتِ رؤى اللي قلبي اختارها من أول يوم، واللي مكانها في قلبي ثابت ومش بيتغيّر أبدًا ❤️✨🌷.`;
+
+        // إنشاء العلامة المائية في كل الخلفية
+        function buildWatermark() {
+            const layer = document.getElementById("watermark-layer");
+            for (let i = 0; i < 42; i++) {
+                const span = document.createElement("div");
+                span.className = "watermark-item";
+                span.textContent = "Roaa & Boda";
+                layer.appendChild(span);
+            }
+        }
+        buildWatermark();
+
+        // ورود وقلوب متحركة
+        function createFloatingElements() {
+            const container = document.getElementById("floating-bg");
+            const icons = ["🌹", "❤️", "🌷", "💖", "🌸", "💕", "✨"];
+            setInterval(() => {
+                const el = document.createElement("div");
+                el.className = "float-item";
+                el.textContent = icons[Math.floor(Math.random() * icons.length)];
+                el.style.left = Math.random() * 100 + "vw";
+                el.style.fontSize = (Math.random() * 16 + 15) + "px";
+                el.style.animationDuration = (Math.random() * 4 + 5.5) + "s";
+                container.appendChild(el);
+                setTimeout(() => el.remove(), 9500);
+            }, 320);
+        }
+        createFloatingElements();
+
+        // كتابة الشاشة الأولى حرف بحرف
+        const introChars = Array.from(INTRO_TEXT);
+        let introIndex = 0;
+        function typeIntro() {
+            const target = document.getElementById("intro-typed");
+            if (introIndex < introChars.length) {
+                target.textContent += introChars[introIndex];
+                introIndex++;
+                setTimeout(typeIntro, 26);
+            }
+        }
+        typeIntro();
+
+        // التنقل بين الشاشات
+        function goToPasswordScreen() {
+            document.getElementById("screen-intro").style.display = "none";
+            document.getElementById("screen-password").style.display = "block";
+        }
+
+        function goToIntroScreen() {
+            document.getElementById("screen-password").style.display = "none";
+            document.getElementById("screen-intro").style.display = "block";
+        }
+
+        function togglePasswordVisibility() {
+            const input = document.getElementById("password-input");
+            input.type = input.type === "password" ? "text" : "password";
+        }
+
+        function checkPassword() {
+            const val = document.getElementById("password-input").value.trim();
+            const err = document.getElementById("error-msg");
+            if (val.toLowerCase() === SECRET_PASSWORD.toLowerCase()) {
+                err.style.display = "none";
+                document.getElementById("screen-password").style.display = "none";
+                document.getElementById("screen-gift").style.display = "block";
+                startGiftTypewriter();
+            } else {
+                err.style.display = "block";
+            }
+        }
+
+        document.getElementById("password-input").addEventListener("keypress", function(e) {
+            if (e.key === "Enter") checkPassword();
+        });
+
+        let giftStarted = false;
+        const giftChars = Array.from(GIFT_MESSAGE);
+        function startGiftTypewriter() {
+            if (giftStarted) return;
+            giftStarted = true;
+            let idx = 0;
+            const target = document.getElementById("gift-typed-message");
+            function step() {
+                if (idx < giftChars.length) {
+                    target.textContent += giftChars[idx];
+                    idx++;
+                    setTimeout(step, 34);
+                }
+            }
+            step();
+        }
+
+        // مشغل الأغنية
+        const music = document.getElementById("bg-music");
+        const btnIcon = document.getElementById("btn-icon");
+        const btnText = document.getElementById("btn-text");
+        const disc = document.getElementById("disc");
+        const songStatus = document.getElementById("song-status");
+        let isPlaying = false;
+
+        function toggleMusic() {
+            if (isPlaying) {
+                music.pause();
+                btnIcon.textContent = "▶️";
+                btnText.textContent = "تشغيل الأغنية";
+                disc.classList.remove("disc-spinning");
+                songStatus.textContent = "الأغنية متوقفة مؤقتاً";
+            } else {
+                music.play().then(() => {
+                    btnIcon.textContent = "⏸️";
+                    btnText.textContent = "إيقاف مؤقت";
+                    disc.classList.add("disc-spinning");
+                    songStatus.textContent = "شغالة دلوقتي.. ❤️";
+                }).catch(() => {
+                    songStatus.textContent = "تأكد من وجود ملف maksab-omry.m4a بجانب الصفحة";
+                });
+            }
+            isPlaying = !isPlaying;
+        }
+
+        // تكبير الصور
+        function openLightbox(src) {
+            document.getElementById("lightbox-img").src = src;
+            document.getElementById("lightbox").style.display = "flex";
+        }
+
+        function closeLightbox() {
+            document.getElementById("lightbox").style.display = "none";
+        }
+    </script>
+</body>
+</html>
