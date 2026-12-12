@@ -1,778 +1,842 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Roaa & Boda ❤️</title>
-    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary: #ff4d6d;
-            --primary-light: #ff8fa3;
-            --rose-soft: #ffc2d1;
-            --gold: #ffd166;
-            --bg-romantic: radial-gradient(circle at top right, #3b0d24 0%, #1c0714 48%, #0e0512 100%);
-            --glass: rgba(255, 240, 245, 0.06);
-            --glass-border: rgba(255, 182, 193, 0.25);
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roaa &amp; Boda | هدية خاصة لـ رؤى</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #0e0509;
+      --bg-card: rgba(28, 10, 19, 0.72);
+      --border-rose: rgba(255, 118, 168, 0.28);
+      --accent-rose: #ff4d8d;
+      --accent-pink: #ff85b3;
+      --text-main: #fff5f8;
+      --text-soft: #f3c6d6;
+    }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        body {
-            background: var(--bg-romantic);
-            color: #fff5f7;
-            min-height: 100vh;
-            font-family: 'Cairo', sans-serif;
-            overflow-x: hidden;
-            position: relative;
-        }
+    body {
+      min-height: 100vh;
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at top, #2a0918 0%, #14050c 55%, var(--bg-dark) 100%);
+      color: var(--text-main);
+      overflow-x: hidden;
+      position: relative;
+      line-height: 1.9;
+    }
 
-        /* علامة مائية متكررة باسم Roaa & Boda */
-        .watermark-layer {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 1;
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-            gap: 48px;
-            padding: 30px;
-            opacity: 0.085;
-            user-select: none;
-        }
+    .watermark-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+      opacity: 0.08;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 48px 24px;
+      padding: 24px;
+      transform: rotate(-18deg) scale(1.15);
+    }
 
-        .watermark-item {
-            font-family: 'Aref Ruqaa', 'Amiri', serif;
-            font-size: 1.45rem;
-            font-weight: 700;
-            color: #ffb3c6;
-            transform: rotate(-24deg);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            white-space: nowrap;
-        }
+    .watermark-item {
+      font-family: 'Aref Ruqaa', serif;
+      font-size: 1.35rem;
+      color: #ffd1e3;
+      text-align: center;
+      user-select: none;
+      white-space: nowrap;
+    }
 
-        /* ورود وقلوب متحركة في الخلفية */
-        .floating-elements {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 2;
-            overflow: hidden;
-        }
+    .floating-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
 
-        .float-item {
-            position: absolute;
-            bottom: -45px;
-            animation: floatUp linear infinite;
-            filter: drop-shadow(0 0 10px rgba(255, 77, 109, 0.45));
-        }
+    .floating-icon {
+      position: absolute;
+      bottom: -40px;
+      animation: floatUp linear infinite;
+      opacity: 0.7;
+      user-select: none;
+    }
 
-        @keyframes floatUp {
-            0% {
-                transform: translateY(0) rotate(0deg) scale(0.75);
-                opacity: 0;
-            }
-            15% { opacity: 0.85; }
-            85% { opacity: 0.85; }
-            100% {
-                transform: translateY(-112vh) rotate(360deg) scale(1.25);
-                opacity: 0;
-            }
-        }
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg) scale(0.9);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.75;
+      }
+      85% {
+        opacity: 0.75;
+      }
+      100% {
+        transform: translateY(-110vh) translateX(26px) rotate(24deg) scale(1.1);
+        opacity: 0;
+      }
+    }
 
-        /* حاوية الشاشات */
-        .page-wrapper {
-            position: relative;
-            z-index: 5;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 32px 16px;
-        }
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 28px 16px 64px;
+    }
 
-        .glass-card {
-            background: var(--glass);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            border: 1px solid var(--glass-border);
-            border-radius: 30px;
-            padding: 36px 26px;
-            width: 100%;
-            max-width: 720px;
-            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), inset 0 0 28px rgba(255, 77, 109, 0.08);
-        }
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 20px;
+      border-radius: 999px;
+      background: rgba(255, 77, 141, 0.14);
+      border: 1px solid rgba(255, 133, 179, 0.35);
+      color: #ffe2ed;
+      font-weight: 700;
+      font-size: 1rem;
+      box-shadow: 0 6px 24px rgba(255, 77, 141, 0.16);
+      margin: 0 auto 18px;
+    }
 
-        .brand-header {
-            text-align: center;
-            margin-bottom: 18px;
-        }
+    .top-center {
+      text-align: center;
+    }
 
-        .brand-badge {
-            font-family: 'Aref Ruqaa', 'Amiri', serif;
-            font-size: 1.65rem;
-            font-weight: 700;
-            color: var(--rose-soft);
-            text-shadow: 0 0 16px rgba(255, 77, 109, 0.6);
-            display: inline-block;
-            padding: 4px 18px;
-            border-radius: 999px;
-            background: rgba(255, 77, 109, 0.12);
-            border: 1px solid rgba(255, 194, 209, 0.25);
-        }
+    .emoji-bar {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      font-size: 1.25rem;
+      margin-bottom: 18px;
+    }
 
-        /* الشاشة الأولى: القصيدة والرسالة المزخرفة */
-        #screen-intro {
-            display: block;
-            animation: fadeIn 0.8s ease;
-        }
+    .glass-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-rose);
+      border-radius: 24px;
+      padding: 28px 22px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+      margin-bottom: 24px;
+    }
 
-        .intro-top-ornament {
-            text-align: center;
-            font-size: 1.5rem;
-            letter-spacing: 8px;
-            margin-bottom: 10px;
-            color: var(--rose-soft);
-        }
+    .poetry-intro {
+      font-family: 'Aref Ruqaa', serif;
+      font-size: 1.35rem;
+      color: #ffe3ee;
+      text-align: center;
+      margin-bottom: 22px;
+    }
 
-        .calligraphy-box {
-            background: rgba(15, 4, 11, 0.42);
-            border: 1px solid rgba(255, 182, 193, 0.2);
-            border-right: 4px solid var(--primary);
-            border-radius: 22px;
-            padding: 26px 22px;
-            font-family: 'Aref Ruqaa', 'Amiri', serif;
-            font-size: 1.42rem;
-            line-height: 2.25;
-            color: #fff0f5;
-            text-align: right;
-            white-space: pre-line;
-            min-height: 360px;
-            box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.35);
-        }
+    .prose-paragraph {
+      font-family: 'Aref Ruqaa', serif;
+      font-size: 1.2rem;
+      color: var(--text-main);
+      margin-bottom: 20px;
+      text-align: right;
+      word-spacing: 2px;
+    }
 
-        .cursor {
-            display: inline-block;
-            width: 2.5px;
-            height: 1.25em;
-            background: var(--rose-soft);
-            vertical-align: middle;
-            margin-right: 2px;
-            animation: blink 0.85s infinite;
-        }
+    .section-heading {
+      font-family: 'Aref Ruqaa', serif;
+      font-size: 1.35rem;
+      color: var(--accent-pink);
+      margin: 22px 0 12px;
+      text-align: right;
+    }
 
-        @keyframes blink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0; }
-        }
+    .verse-block {
+      font-family: 'Aref Ruqaa', serif;
+      font-size: 1.18rem;
+      color: #fff0f5;
+      text-align: right;
+      margin-bottom: 10px;
+    }
 
-        .intro-actions {
-            margin-top: 26px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 14px;
-            flex-wrap: wrap;
-        }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #ff3b82, #e01e63);
+      color: #fff;
+      border: none;
+      border-radius: 16px;
+      padding: 13px 28px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(255, 59, 130, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
 
-        .btn-next {
-            background: linear-gradient(45deg, #ff4d6d, #c9184a);
-            color: #fff;
-            border: none;
-            padding: 14px 38px;
-            border-radius: 16px;
-            font-family: 'Cairo', sans-serif;
-            font-size: 1.1rem;
-            font-weight: 700;
-            cursor: pointer;
-            box-shadow: 0 10px 26px rgba(255, 77, 109, 0.42);
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
-        }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(255, 59, 130, 0.48);
+    }
 
-        .btn-next:hover {
-            transform: translateY(-2px) scale(1.02);
-            box-shadow: 0 14px 32px rgba(255, 77, 109, 0.58);
-        }
+    .btn-secondary {
+      background: transparent;
+      border: none;
+      color: var(--text-soft);
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.92rem;
+      text-decoration: underline;
+      cursor: pointer;
+      margin-top: 14px;
+    }
 
-        /* الشاشة الثانية: إدخال الباسوورد */
-        #screen-password {
-            display: none;
-            max-width: 450px;
-            text-align: center;
-            animation: fadeIn 0.7s ease;
-        }
+    .lock-card {
+      max-width: 460px;
+      margin: 24px auto;
+      text-align: center;
+    }
 
-        .lock-icon {
-            font-size: 3rem;
-            margin-bottom: 10px;
-            display: block;
-            animation: pulse 2s infinite;
-        }
+    .lock-title {
+      font-size: 1.55rem;
+      font-weight: 800;
+      margin: 10px 0 8px;
+      color: #fff;
+    }
 
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.1); }
-        }
+    .lock-subtitle {
+      color: var(--text-soft);
+      font-size: 0.98rem;
+      margin-bottom: 20px;
+    }
 
-        #screen-password h2 {
-            font-family: 'Amiri', serif;
-            font-size: 1.9rem;
-            color: #fff;
-            margin-bottom: 8px;
-        }
+    .password-box {
+      position: relative;
+      margin-bottom: 16px;
+    }
 
-        #screen-password p {
-            font-size: 0.95rem;
-            color: #e7cfd7;
-            margin-bottom: 22px;
-        }
+    .password-input {
+      width: 100%;
+      padding: 13px 46px 13px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 133, 179, 0.35);
+      background: rgba(14, 5, 9, 0.75);
+      color: #fff;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1rem;
+      outline: none;
+      text-align: center;
+    }
 
-        .input-wrapper {
-            position: relative;
-            margin-bottom: 16px;
-        }
+    .password-input:focus {
+      border-color: var(--accent-rose);
+      box-shadow: 0 0 0 3px rgba(255, 77, 141, 0.2);
+    }
 
-        input[type="password"], input[type="text"] {
-            width: 100%;
-            padding: 14px 46px 14px 16px;
-            border-radius: 14px;
-            border: 1px solid var(--glass-border);
-            background: rgba(0, 0, 0, 0.38);
-            color: #fff;
-            font-size: 1.15rem;
-            text-align: center;
-            letter-spacing: 2px;
-            outline: none;
-            transition: 0.3s;
-        }
+    .toggle-eye {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--text-soft);
+      cursor: pointer;
+      font-size: 1.05rem;
+    }
 
-        input:focus {
-            border-color: var(--primary);
-            box-shadow: 0 0 18px rgba(255, 77, 109, 0.38);
-        }
+    .error-msg {
+      color: #ff8aa8;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+      min-height: 22px;
+    }
 
-        .toggle-pass {
-            position: absolute;
-            left: 14px;
-            top: 50%;
-            transform: translateY(-50%);
-            cursor: pointer;
-            font-size: 1.15rem;
-            opacity: 0.8;
-        }
+    .date-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 133, 179, 0.25);
+      color: #ffd9e8;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
 
-        .error-msg {
-            color: #ff9ebb;
-            font-size: 0.9rem;
-            margin-top: 12px;
-            display: none;
-        }
+    .gift-hero-title {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 20px;
+    }
 
-        .btn-back-link {
-            margin-top: 16px;
-            background: transparent;
-            border: none;
-            color: var(--rose-soft);
-            font-size: 0.9rem;
-            cursor: pointer;
-            text-decoration: underline;
-        }
+    .player-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 133, 179, 0.25);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
 
-        /* الشاشة الثالثة: الهدية والأغنية والرسالة والصور */
-        #screen-gift {
-            display: none;
-            text-align: center;
-            animation: fadeIn 0.8s ease;
-        }
+    .player-info {
+      text-align: right;
+    }
 
-        .special-date {
-            display: inline-block;
-            background: rgba(255, 77, 109, 0.18);
-            border: 1px solid rgba(255, 143, 163, 0.35);
-            color: var(--primary-light);
-            padding: 6px 18px;
-            border-radius: 999px;
-            font-size: 0.9rem;
-            margin-bottom: 14px;
-        }
+    .player-song-title {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: #fff;
+    }
 
-        .header-title {
-            font-family: 'Amiri', serif;
-            font-size: 2.15rem;
-            color: #fff;
-            margin-bottom: 22px;
-            text-shadow: 0 2px 16px rgba(255, 77, 109, 0.45);
-        }
+    .player-status {
+      font-size: 0.88rem;
+      color: var(--text-soft);
+    }
 
-        .music-player-card {
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid var(--glass-border);
-            border-radius: 18px;
-            padding: 14px 18px;
-            margin-bottom: 24px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-        }
+    .typing-box {
+      background: rgba(255, 77, 141, 0.08);
+      border-right: 4px solid var(--accent-rose);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 24px;
+      text-align: right;
+    }
 
-        .song-info {
-            text-align: right;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
+    .typing-box-title {
+      font-weight: 700;
+      color: #ffd4e5;
+      margin-bottom: 10px;
+      font-size: 1.05rem;
+    }
 
-        .disc-icon {
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            background: linear-gradient(45deg, var(--primary), #800f2f);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.3rem;
-            flex-shrink: 0;
-        }
+    .typed-line {
+      color: #fff;
+      font-size: 1.05rem;
+      margin-bottom: 10px;
+      min-height: 28px;
+    }
 
-        .disc-spinning {
-            animation: spin 4s linear infinite;
-        }
+    .cursor-blink {
+      display: inline-block;
+      width: 2px;
+      height: 1.15em;
+      background: var(--accent-pink);
+      vertical-align: middle;
+      margin-right: 3px;
+      animation: blink 0.85s infinite;
+    }
 
-        @keyframes spin {
-            100% { transform: rotate(360deg); }
-        }
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
 
-        .song-details h4 {
-            font-size: 1rem;
-            color: #fff;
-            margin-bottom: 2px;
-        }
+    /* عداد مدة الارتباط */
+    .love-counter-card {
+      margin: 24px auto;
+      padding: 22px 16px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 130, 175, 0.28);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
+      text-align: center;
+    }
 
-        .song-details span {
-            font-size: 0.8rem;
-            color: var(--primary-light);
-        }
+    .love-counter-title {
+      margin: 0 0 16px;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #ffd6e5;
+    }
 
-        .play-btn {
-            background: var(--primary);
-            color: #fff;
-            border: none;
-            padding: 10px 18px;
-            border-radius: 999px;
-            font-size: 0.95rem;
-            font-weight: 700;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            transition: 0.3s;
-            flex-shrink: 0;
-        }
+    .love-counter-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
 
-        .play-btn:hover {
-            background: #e01e5a;
-            transform: scale(1.04);
-        }
+    .counter-box {
+      background: rgba(25, 10, 18, 0.72);
+      border: 1px solid rgba(255, 145, 185, 0.22);
+      border-radius: 16px;
+      padding: 12px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
 
-        .message-box {
-            background: rgba(0, 0, 0, 0.32);
-            padding: 24px 20px;
-            border-radius: 20px;
-            border-right: 4px solid var(--primary);
-            text-align: right;
-            line-height: 2;
-            font-size: 1.05rem;
-            color: #fdf2f5;
-            min-height: 180px;
-            margin-bottom: 30px;
-            white-space: pre-line;
-        }
+    .counter-label {
+      font-size: 0.85rem;
+      color: #f6b6ce;
+      margin-bottom: 6px;
+    }
 
-        .gallery-header {
-            margin-bottom: 18px;
-        }
+    .counter-value {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+    }
 
-        .gallery-header h3 {
-            font-size: 1.35rem;
-            color: var(--primary-light);
-            margin-bottom: 4px;
-        }
+    @media (max-width: 540px) {
+      .love-counter-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .gift-hero-title {
+        font-size: 1.5rem;
+      }
+    }
 
-        .gallery-header p {
-            font-size: 0.85rem;
-            color: #cbb6be;
-        }
+    .gallery-header {
+      text-align: center;
+      margin: 26px 0 16px;
+    }
 
-        .memories-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 14px;
-            margin-bottom: 24px;
-        }
+    .gallery-title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #fff;
+    }
 
-        .memory-card {
-            position: relative;
-            border-radius: 16px;
-            overflow: hidden;
-            border: 1px solid var(--glass-border);
-            aspect-ratio: 3 / 4;
-            cursor: pointer;
-            background: rgba(0, 0, 0, 0.3);
-        }
+    .gallery-subtitle {
+      font-size: 0.92rem;
+      color: var(--text-soft);
+    }
 
-        .memory-card img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.5s ease;
-        }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
 
-        .memory-card:hover img {
-            transform: scale(1.07);
-        }
+    .photo-card {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 133, 179, 0.24);
+      background: rgba(20, 7, 13, 0.7);
+      cursor: pointer;
+      aspect-ratio: 3 / 4;
+      position: relative;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
 
-        .memory-overlay {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(to top, rgba(26, 9, 20, 0.85) 0%, transparent 50%);
-            display: flex;
-            align-items: flex-end;
-            justify-content: center;
-            padding: 12px;
-            opacity: 0;
-            transition: 0.3s;
-        }
+    .photo-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent-rose);
+    }
 
-        .memory-card:hover .memory-overlay {
-            opacity: 1;
-        }
+    .photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
 
-        .memory-overlay span {
-            font-size: 0.85rem;
-            color: #fff;
-        }
+    .footer-note {
+      text-align: center;
+      margin-top: 32px;
+      color: #ffd6e6;
+      font-weight: 700;
+      font-size: 1rem;
+    }
 
-        .footer-signature {
-            margin-top: 10px;
-            padding-top: 16px;
-            border-top: 1px solid var(--glass-border);
-            font-family: 'Aref Ruqaa', 'Amiri', serif;
-            font-size: 1.3rem;
-            color: var(--rose-soft);
-        }
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 2, 4, 0.92);
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
 
-        .lightbox {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(10, 4, 12, 0.92);
-            z-index: 100;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-        }
+    .lightbox.open {
+      display: flex;
+    }
 
-        .lightbox img {
-            max-width: 95%;
-            max-height: 85vh;
-            border-radius: 16px;
-            border: 2px solid var(--primary-light);
-        }
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 85vh;
+      border-radius: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+    }
 
-        .lightbox-close {
-            position: absolute;
-            top: 20px;
-            right: 25px;
-            font-size: 2rem;
-            color: #fff;
-            cursor: pointer;
-        }
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      left: 22px;
+      background: rgba(255, 77, 141, 0.25);
+      border: 1px solid rgba(255, 133, 179, 0.45);
+      color: #fff;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      font-size: 1.3rem;
+      cursor: pointer;
+    }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(18px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        @media (max-width: 520px) {
-            .glass-card { padding: 26px 16px; }
-            .calligraphy-box { font-size: 1.25rem; line-height: 2.15; padding: 20px 16px; }
-            .header-title { font-size: 1.8rem; }
-            .music-player-card { flex-direction: column; text-align: center; }
-            .song-info { flex-direction: column; text-align: center; }
-        }
-    </style>
+    .hidden {
+      display: none !important;
+    }
+  </style>
 </head>
 <body>
+  <div class="watermark-layer" id="watermarkLayer" aria-hidden="true"></div>
+  <div class="floating-layer" id="floatingLayer" aria-hidden="true"></div>
 
-    <!-- علامة مائية باسم Roaa & Boda -->
-    <div class="watermark-layer" id="watermark-layer"></div>
-
-    <!-- ورود وقلوب متحركة -->
-    <div class="floating-elements" id="floating-bg"></div>
-
-    <!-- ملف الأغنية -->
-    <audio id="bg-music" loop>
-        <source src="maksab-omry.m4a" type="audio/mp4">
-    </audio>
-
-    <div class="page-wrapper">
-        <!-- الشاشة الأولى: كلام مزخرف يكتب حرف بحرف + زرار Next -->
-        <div class="glass-card" id="screen-intro">
-            <div class="brand-header">
-                <div class="brand-badge">Roaa & Boda ❤️🌹</div>
-            </div>
-            <div class="intro-top-ornament">🌹 ❤️ ✨ ❤️ 🌹</div>
-
-            <div class="calligraphy-box">
-                <span id="intro-typed"></span><span class="cursor" id="intro-cursor"></span>
-            </div>
-
-            <div class="intro-actions">
-                <button class="btn-next" onclick="goToPasswordScreen()">Next ➔</button>
-            </div>
+  <main class="container">
+    <!-- الشاشة الأولى: الشعر والترحيب -->
+    <section id="stepPoetry" class="glass-card">
+      <div class="top-center">
+        <div class="brand-pill">🌹❤️ Roaa &amp; Boda</div>
+        <div class="emoji-bar">
+          <span>🌹</span><span>❤️</span><span>✨</span><span>❤️</span><span>🌹</span>
         </div>
+        <p class="poetry-intro">
+          هدية بسيطة إلى رفيقة الدرب، وحبيبة الروح، وملاذ القلب، وشريكة العمر، ومن اختارها قلبي من بين الآلاف ❤️✨
+        </p>
+      </div>
 
-        <!-- الشاشة الثانية: إدخال الباسوورد -->
-        <div class="glass-card" id="screen-password">
-            <div class="brand-header">
-                <div class="brand-badge">Roaa & Boda ❤️</div>
-            </div>
-            <div class="lock-icon">💌</div>
-            <h2>هدية خاصة لـ رؤى</h2>
-            <p>اكتبي كلمة السر عشان تفتحي بقية الهدية</p>
-            <div class="input-wrapper">
-                <input type="password" id="password-input" placeholder="كلمة السر...">
-                <span class="toggle-pass" onclick="togglePasswordVisibility()">👁️</span>
-            </div>
-            <button class="btn-next" style="width: 100%;" onclick="checkPassword()">افتحي الهدية ✨</button>
-            <p class="error-msg" id="error-msg">كلمة السر مش مظبوطة، جربي تاني يا رؤى 🌹</p>
-            <button class="btn-back-link" onclick="goToIntroScreen()">العودة للكلام الأول</button>
+      <p class="prose-paragraph">
+        منذ أن أشرق اسمكِ في أيامي، والقلب يجد في قربكِ طمأنينةً لا تشبهها طمأنينة، وكأنكِ السكينة التي تهبط على الروح حين يتعبها الضجيج، والواحة الدافئة التي أأوي إليها كلما اشتدت الرياح. لم تكوني مجرد عابرٍ جميل في طريقي، بل صرتِ المعنى الذي يضيء التفاصيل الصغيرة، والنبض الذي يجعل للوقت قيمةً وللأيام مذاقاً أرق وأجمل.
+      </p>
+
+      <p class="prose-paragraph">
+        يا مَن سكنتِ الفؤاد بلا استئذان، واستقر طيفُكِ في الوجدان حتى غدا حضورُكِ عيداً، وغيابُكِ شوقاً يفتش عنكِ في كل زاوية. في عينيكِ حكايةٌ لا تُمل، وفي صوتكِ همسٌ يردّ إلى القلب اتزانه، وفي حنانكِ أمانٌ يجعلني أؤمن أن الله حين يريد أن يكرم إنساناً، يضع في دربه قلباً نقياً مثلكِ.
+      </p>
+
+      <h2 class="section-heading">ومن أبيات الشعر إليكِ:</h2>
+      <p class="verse-block">سكنتِ فؤادي والعيونُ شواهدُ ** بأنكِ نورُ العمرِ والقلبُ واجدُ</p>
+      <p class="verse-block">تخيرتُكِ من بينِ ألفٍ ومثلهم ** فكنتِ التي تهوى وتصبو القصائدُ</p>
+      <p class="verse-block">إذا غبتِ عن عيني فطيفُكِ حاضرٌ ** وإن جئتِ فالآمالُ والوردُ زائدُ</p>
+      <p class="verse-block">أنتِ الملاذُ إذا استبدّت لوعةٌ ** وأنتِ الأمانُ والرفيقُ المساندُ</p>
+
+      <h2 class="section-heading">قصيدة صغيرة من القلب إلى «رؤى»:</h2>
+      <p class="verse-block">يا رفيقةَ الدربِ الذي أزهر ** بكِ صارَ ليلُ العمرِ كالسَّحَرِ</p>
+      <p class="verse-block">يا حبيبةَ الروحِ التي سكنتْ ** نبضي، وصارَ الحبُّ كالمطرِ</p>
+      <p class="verse-block">أنتِ الملاذُ إذا الدنا عصفتْ ** وأنتِ شريكةُ العمرِ في الأثرِ</p>
+      <p class="verse-block">من بينِ آلافِ العيونِ رأتْ ** عيني جمالَكِ، فاستوى القَدَرُ</p>
+      <p class="verse-block">يا «رؤى» التي في القلبِ منزلُها ** باقٍ، وإن مرّت بنا العُصُرُ</p>
+      <p class="verse-block">مهما تباعدتِ الخطى وتغيّرَتْ ** صورُ الحياةِ، فحبُّكِ الأثرُ</p>
+      <p class="verse-block">ستظلّين في وجداني نغمةً ** تشدو بها الأرواحُ والسَّحَرُ</p>
+      <p class="verse-block">يا مَن ملكتِ القلبَ عن جدارةٍ ** وبقيتِ في روحي هي الظفرُ ❤️🌹✨<span class="cursor-blink"></span></p>
+
+      <div class="top-center" style="margin-top: 24px;">
+        <button type="button" class="btn-primary" id="goToLockBtn">→ Next</button>
+      </div>
+    </section>
+
+    <!-- الشاشة الثانية: قفل كلمة السر -->
+    <section id="stepLock" class="glass-card lock-card hidden">
+      <div class="brand-pill">❤️ Roaa &amp; Boda</div>
+      <div style="font-size: 2.2rem; margin: 8px 0;">💌</div>
+      <h1 class="lock-title">هدية خاصة لـ رؤى</h1>
+      <p class="lock-subtitle">اكتبي كلمة السر عشان تفتحي بقية الهدية</p>
+
+      <form id="unlockForm">
+        <div class="password-box">
+          <input
+            type="password"
+            id="passwordInput"
+            class="password-input"
+            placeholder="كلمة السر..."
+            autocomplete="off"
+            required
+          />
+          <button type="button" class="toggle-eye" id="togglePasswordBtn" aria-label="إظهار أو إخفاء كلمة السر">👁</button>
         </div>
+        <div class="error-msg" id="errorMsg"></div>
+        <button type="submit" class="btn-primary" style="width: 100%;">افتحي الهدية ✨</button>
+      </form>
 
-        <!-- الشاشة الثالثة: الهدية والأغنية والرسالة والصور -->
-        <div class="glass-card" id="screen-gift">
-            <div class="brand-header">
-                <div class="brand-badge">Roaa & Boda ❤️</div>
-            </div>
-            <div class="special-date">✨ بداية حكايتنا: 2 ديسمبر ✨</div>
-            <h1 class="header-title">إلى أجمل صدفة في عمري.. رؤى ❤️</h1>
+      <button type="button" class="btn-secondary" id="backToPoetryBtn">العودة للكلام الأول</button>
+    </section>
 
-            <div class="music-player-card">
-                <div class="song-info">
-                    <div class="disc-icon" id="disc">🎵</div>
-                    <div class="song-details">
-                        <h4>مكسب عمري إني قابلتك</h4>
-                        <span id="song-status">اضغطي على تشغيل واسمعيها وإنتي بتقري ❤️</span>
-                    </div>
-                </div>
-                <button class="play-btn" id="play-pause-btn" onclick="toggleMusic()">
-                    <span id="btn-icon">▶️</span>
-                    <span id="btn-text">تشغيل الأغنية</span>
-                </button>
-            </div>
+    <!-- الشاشة الثالثة: الهدية الكاملة -->
+    <section id="stepGift" class="glass-card hidden">
+      <div class="top-center">
+        <div class="brand-pill">❤️ Roaa &amp; Boda</div>
+        <div><span class="date-badge">✨ بداية حكايتنا: 2 ديسمبر ✨</span></div>
+        <h1 class="gift-hero-title">إلى أجمل صدفة في عمري.. رؤى ❤️</h1>
+      </div>
 
-            <div class="message-box">
-                <span id="gift-typed-message"></span><span class="cursor" id="gift-cursor"></span>
-            </div>
-
-            <div class="gallery-header">
-                <h3>🌹 لقطات بتوصف إحساسي معاكي</h3>
-                <p>اضغطي على أي صورة عشان تشوفيها كاملة</p>
-            </div>
-
-            <div class="memories-grid">
-                <div class="memory-card" onclick="openLightbox('pic1.jpg')"><img src="pic1.jpg" alt="ذكرى 1"><div class="memory-overlay"><span>❤️ 1</span></div></div>
-                <div class="memory-card" onclick="openLightbox('pic2.jpg')"><img src="pic2.jpg" alt="ذكرى 2"><div class="memory-overlay"><span>🌹 2</span></div></div>
-                <div class="memory-card" onclick="openLightbox('pic3.jpg')"><img src="pic3.jpg" alt="ذكرى 3"><div class="memory-overlay"><span>✨ 3</span></div></div>
-                <div class="memory-card" onclick="openLightbox('pic4.jpg')"><img src="pic4.jpg" alt="ذكرى 4"><div class="memory-overlay"><span>💫 4</span></div></div>
-                <div class="memory-card" onclick="openLightbox('pic5.jpg')"><img src="pic5.jpg" alt="ذكرى 5"><div class="memory-overlay"><span>🌙 5</span></div></div>
-                <div class="memory-card" onclick="openLightbox('pic6.jpg')"><img src="pic6.jpg" alt="ذكرى 6"><div class="memory-overlay"><span>🎶 6</span></div></div>
-                <div class="memory-card" onclick="openLightbox('pic7.jpg')"><img src="pic7.jpg" alt="ذكرى 7"><div class="memory-overlay"><span>💕 7</span></div></div>
-                <div class="memory-card" onclick="openLightbox('pic8.jpg')"><img src="pic8.jpg" alt="ذكرى 8"><div class="memory-overlay"><span>🌷 8</span></div></div>
-                <div class="memory-card" onclick="openLightbox('pic9.jpg')"><img src="pic9.jpg" alt="ذكرى 9"><div class="memory-overlay"><span>🤍 9</span></div></div>
-                <div class="memory-card" onclick="openLightbox('pic10.jpg')"><img src="pic10.jpg" alt="ذكرى 10"><div class="memory-overlay"><span>♾️ 10</span></div></div>
-            </div>
-
-            <div class="footer-signature">Roaa & Boda — Forever & Always ♾️❤️</div>
+      <!-- مشغل الأغنية -->
+      <div class="player-card">
+        <button type="button" class="btn-primary" id="playToggleBtn">▶ تشغيل الأغنية</button>
+        <div class="player-info">
+          <div class="player-song-title">مكسب عمري إني قابلتك</div>
+          <div class="player-status" id="playerStatus">اضغطي على تشغيل واسمعيها وإنتي بتقري ❤️</div>
         </div>
-    </div>
+        <div style="font-size: 1.5rem;">🎵</div>
+        <audio id="bgAudio" src="maksab-omry.m4a" preload="metadata"></audio>
+      </div>
 
-    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
-        <span class="lightbox-close">&times;</span>
-        <img id="lightbox-img" src="" alt="صورة مكبرة">
-    </div>
+      <!-- رسالة بتأثير الكتابة -->
+      <div class="typing-box">
+        <div class="typing-box-title">دي حاجة بسيطة حبيت أقدمهالك ❤️</div>
+        <div class="typed-line" id="typedLine1"></div>
+        <div class="typed-line" id="typedLine2"></div>
+      </div>
 
-    <script>
-        const SECRET_PASSWORD = "Roaa";
+      <!-- عداد مدة الارتباط -->
+      <section class="love-counter-card" aria-label="عداد مدة الارتباط">
+        <h3 class="love-counter-title">⏳ من يوم 2 ديسمبر 2026 وإحنا مع بعض</h3>
+        <div class="love-counter-grid">
+          <div class="counter-box">
+            <span class="counter-label">السنوات</span>
+            <span class="counter-value" id="cnt-years">00</span>
+          </div>
+          <div class="counter-box">
+            <span class="counter-label">الأيام</span>
+            <span class="counter-value" id="cnt-days">00</span>
+          </div>
+          <div class="counter-box">
+            <span class="counter-label">الساعات</span>
+            <span class="counter-value" id="cnt-hours">00</span>
+          </div>
+          <div class="counter-box">
+            <span class="counter-label">الدقائق</span>
+            <span class="counter-value" id="cnt-minutes">00</span>
+          </div>
+          <div class="counter-box">
+            <span class="counter-label">الثواني</span>
+            <span class="counter-value" id="cnt-seconds">00</span>
+          </div>
+        </div>
+      </section>
 
-        const INTRO_TEXT = `هدية بسيطة إلى رفيقة الدرب، وحبيبة الروح، وملاذ القلب، وشريكة العمر، ومن اختارها قلبي من بين الآلاف ❤️✨
+      <!-- معرض الذكريات -->
+      <div class="gallery-header">
+        <h2 class="gallery-title">🌹 لقطات بتوصف إحساسي معاكي</h2>
+        <p class="gallery-subtitle">اضغطي على أي صورة عشان تشوفيها كاملة</p>
+      </div>
 
-منذ أن أشرق اسمكِ في أيامي، والقلب يجد في قربكِ طمأنينةً لا تشبهها طمأنينة، وكأنّكِ السكينة التي تهبط على الروح حين يتعِبها الضجيج، والواحة الدافئة التي أأوي إليها كلما اشتدت الرياح. لم تكوني مجرد عابرٍ جميل في طريقي، بل صرتِ المعنى الذي يضيء التفاصيل الصغيرة، والنبض الذي يجعل للوقت قيمةً وللأيام مذاقًا أرقّ وأجمل.
+      <div class="gallery-grid" id="galleryGrid">
+        <div class="photo-card"><img src="pic1.jpg" alt="ذكرى 1" loading="lazy" /></div>
+        <div class="photo-card"><img src="pic2.jpg" alt="ذكرى 2" loading="lazy" /></div>
+        <div class="photo-card"><img src="pic3.jpg" alt="ذكرى 3" loading="lazy" /></div>
+        <div class="photo-card"><img src="pic4.jpg" alt="ذكرى 4" loading="lazy" /></div>
+        <div class="photo-card"><img src="pic5.jpg" alt="ذكرى 5" loading="lazy" /></div>
+        <div class="photo-card"><img src="pic6.jpg" alt="ذكرى 6" loading="lazy" /></div>
+        <div class="photo-card"><img src="pic7.jpg" alt="ذكرى 7" loading="lazy" /></div>
+        <div class="photo-card"><img src="pic8.jpg" alt="ذكرى 8" loading="lazy" /></div>
+        <div class="photo-card"><img src="pic9.jpg" alt="ذكرى 9" loading="lazy" /></div>
+        <div class="photo-card"><img src="pic10.jpg" alt="ذكرى 10" loading="lazy" /></div>
+      </div>
 
-يا مَن سكنتِ الفؤاد بلا استئذان، واستقرّ طيفُكِ في الوجدان حتى غدا حضورُكِ عيدًا، وغيابُكِ شوقًا يفتّش عنكِ في كل زاوية. في عينيكِ حكايةٌ لا تُملّ، وفي صوتكِ همسٌ يردّ إلى القلب اتزانه، وفي حنانكِ أمانٌ يجعلني أؤمن أن الله حين يريد أن يكرِم إنسانًا، يضع في دربه قلبًا نقيًا مثلكِ.
+      <div class="footer-note">❤️♾️ Roaa &amp; Boda — Forever &amp; Always</div>
+    </section>
+  </main>
 
-ومن أبيات الشعر إليكِ:
-سكنتِ فؤادي والعيونُ شواهدُ ** بأنّكِ نورُ العمرِ والقلبُ واجدُ
-تخيرتُكِ من بينِ ألفٍ ومثلِهم ** فكنتِ التي تهوى وتصبو القصائدُ
-إذا غبتِ عن عيني فطيفُكِ حاضرٌ ** وإن جئتِ فالآمالُ والودُّ زائدُ
-أنتِ الملاذُ إذا استبدّتْ لوعةٌ ** وأنتِ الأمانُ والرفيقُ المساندُ
+  <!-- نافذة تكبير الصور -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="عرض الصورة">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="إغلاق الصورة">✕</button>
+    <img id="lightboxImg" src="" alt="صورة مكبرة" />
+  </div>
 
-قصيدة صغيرة من القلب إلى «رؤى»:
-يا رفيقةَ الدربِ الذي أزهَرْ ** بكِ صارَ ليلُ العمرِ كالسَّحَرْ
-يا حبيبةَ الرّوحِ التي سكنتْ ** نبضي، فصارَ الحبُّ كالمطرْ
-أنتِ الملاذُ إذا الدّنا عصفتْ ** وأنتِ شريكةُ العمرِ في الأثرْ
-من بينِ آلافِ العيونِ رأتْ ** عيني جمالَكِ، فاستوى القَدَرْ
-يا «رؤى» التي في القلبِ منزلُها ** باقٍ، وإنْ مرّتْ بنا العُصَرْ
-مهما تباعدتِ الخطى وتغيّرتْ ** صورُ الحياةِ، فحبُّكِ الأثَرْ
-ستظلّينَ في وجدانيَ نغمةً ** تشدو بها الأرواحُ والسِّحَرْ
-يا مَن ملكتِ القلبَ عن جدارةٍ ** وبقيتِ في روحي هي الظّفَرْ ❤️🌹✨`;
+  <script>
+    // العلامة المائية والعناصر الطائرة
+    (function setupDecorations() {
+      const watermarkLayer = document.getElementById("watermarkLayer");
+      for (let i = 0; i < 24; i++) {
+        const span = document.createElement("div");
+        span.className = "watermark-item";
+        span.textContent = "Roaa & Boda";
+        watermarkLayer.appendChild(span);
+      }
 
-        const GIFT_MESSAGE = `دي حاجة بسيطة حبيت أقدمهالك ❤️
+      const floatingLayer = document.getElementById("floatingLayer");
+      const icons = ["🌹", "❤️", "💖", "✨", "🌸"];
+      for (let i = 0; i < 18; i++) {
+        const el = document.createElement("div");
+        el.className = "floating-icon";
+        el.textContent = icons[i % icons.length];
+        el.style.left = Math.random() * 100 + "%";
+        el.style.fontSize = (16 + Math.random() * 14) + "px";
+        el.style.animationDuration = (9 + Math.random() * 10) + "s";
+        el.style.animationDelay = (-Math.random() * 12) + "s";
+        floatingLayer.appendChild(el);
+      }
+    })();
 
-من يوم 2 ديسمبر والدنيا في عيني خدت شكل تاني خالص، شكل أهدى وأحلى وأحنّ بكتير 🌟💫. اليوم ده مش مجرد تاريخ عادي في السنة، ده اليوم اللي حسيت فيه إن قلبي لقى الحتة اللي كانت ناقصاه، واليوم اللي بدأت فيه أحلى حكاية ممكن تحصل لحد في حياته ❤️📖✨.
+    // التنقل بين الشاشات
+    const stepPoetry = document.getElementById("stepPoetry");
+    const stepLock = document.getElementById("stepLock");
+    const stepGift = document.getElementById("stepGift");
 
-أنتِ يا رؤى مش بس حبيبتي، أنتِ راحتي وأماني والونس اللي برجع له لما الدنيا بتبقى تقيلة أو مليانة دوشة 🤍🫂. فيكي طيبة وحنية بتخليني وأنا معاكي حاسس إن كل حاجة تمام، وإن في حد بجد شايفني وفاهمني وحاسس بيا من غير ما أحتاج أشرح كتير 🌸💕.
+    document.getElementById("goToLockBtn").addEventListener("click", () => {
+      stepPoetry.classList.add("hidden");
+      stepLock.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      document.getElementById("passwordInput").focus();
+    });
 
-بحب فيكِ كل تفصيلة صغيرة بتيجي منك من غير قصد؛ بحب ضحكتك اللي بتغير مودي في ثانية، وبحب صوتك اللي بيطمني، وبحب إحساس إن وجودك جنبي بيخلي أي يوم عادي يلمع ويبقى ليه معنى ✨😊💖. كل يوم بيعدي من بعد 2 ديسمبر بيزود حبي ليكي وبيأكد لي إنك أحلى حاجة ربنا كتبها لي 🙏🌹.
+    document.getElementById("backToPoetryBtn").addEventListener("click", () => {
+      stepLock.classList.add("hidden");
+      stepPoetry.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
 
-نفسي نفضل دايمًا لبعض نفس السند ونفس القلب الصافي اللي بيحب بجد، نفسي نعدي سوا أي أيام جاية وإيدينا في إيد بعض، نفرح سوا ونطمن بعض دايمًا مهما كانت الظروف 🥰🤍♾️. مهما الوقت يمشي ومهما يحصل، هتفضلي أنتِ رؤى اللي قلبي اختارها من أول يوم، واللي مكانها في قلبي ثابت ومش بيتغيّر أبدًا ❤️✨🌷.`;
+    // كلمة السر
+    const passwordInput = document.getElementById("passwordInput");
+    const errorMsg = document.getElementById("errorMsg");
 
-        // إنشاء العلامة المائية في كل الخلفية
-        function buildWatermark() {
-            const layer = document.getElementById("watermark-layer");
-            for (let i = 0; i < 42; i++) {
-                const span = document.createElement("div");
-                span.className = "watermark-item";
-                span.textContent = "Roaa & Boda";
-                layer.appendChild(span);
-            }
+    document.getElementById("togglePasswordBtn").addEventListener("click", () => {
+      passwordInput.type = passwordInput.type === "password" ? "text" : "password";
+    });
+
+    let typingStarted = false;
+    function typeText(element, text, speed, callback) {
+      let index = 0;
+      element.textContent = "";
+      const cursor = document.createElement("span");
+      cursor.className = "cursor-blink";
+      element.appendChild(cursor);
+
+      function step() {
+        if (index < text.length) {
+          element.insertBefore(document.createTextNode(text.charAt(index)), cursor);
+          index++;
+          setTimeout(step, speed);
+        } else if (typeof callback === "function") {
+          setTimeout(callback, 350);
         }
-        buildWatermark();
+      }
+      step();
+    }
 
-        // ورود وقلوب متحركة
-        function createFloatingElements() {
-            const container = document.getElementById("floating-bg");
-            const icons = ["🌹", "❤️", "🌷", "💖", "🌸", "💕", "✨"];
-            setInterval(() => {
-                const el = document.createElement("div");
-                el.className = "float-item";
-                el.textContent = icons[Math.floor(Math.random() * icons.length)];
-                el.style.left = Math.random() * 100 + "vw";
-                el.style.fontSize = (Math.random() * 16 + 15) + "px";
-                el.style.animationDuration = (Math.random() * 4 + 5.5) + "s";
-                container.appendChild(el);
-                setTimeout(() => el.remove(), 9500);
-            }, 320);
+    document.getElementById("unlockForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (passwordInput.value.trim() === "Roaa") {
+        errorMsg.textContent = "";
+        stepLock.classList.add("hidden");
+        stepGift.classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+
+        if (!typingStarted) {
+          typingStarted = true;
+          const line1Text = "من يوم 2 ديسمبر والدنيا في عيني خدت شكل تاني خالص، شكل أهدى وأحلى وأحن بكتير ✨💛. اليوم ده مش مجرد تاريخ عادي في السنة، ده اليوم اللي حسيت فيه إن قلبي لقى الحتة اللي كانت ناقصاه، واليوم اللي بدأت فيه أحلى حكاية ممكن تحصل لحد في حياته ❤️📖✨.";
+          const line2Text = "أنتِ يا رؤى مش بس حبيبتي، أنتِ راحتي وأماني والونس اللي برجع له لما الدنيا بتبقى تقيلة أو مليانة دوشة 💙🌊. فيكي طيبة وحنية بتخليني وأنا معاكي حاسس إن كل حاجة ممكن تبقى أحسن.";
+          typeText(document.getElementById("typedLine1"), line1Text, 24, () => {
+            typeText(document.getElementById("typedLine2"), line2Text, 24);
+          });
         }
-        createFloatingElements();
+      } else {
+        errorMsg.textContent = "كلمة السر غير صحيحة.. جرّبي تاني ❤️";
+      }
+    });
 
-        // كتابة الشاشة الأولى حرف بحرف
-        const introChars = Array.from(INTRO_TEXT);
-        let introIndex = 0;
-        function typeIntro() {
-            const target = document.getElementById("intro-typed");
-            if (introIndex < introChars.length) {
-                target.textContent += introChars[introIndex];
-                introIndex++;
-                setTimeout(typeIntro, 26);
-            }
+    // مشغل الأغنية
+    const bgAudio = document.getElementById("bgAudio");
+    const playToggleBtn = document.getElementById("playToggleBtn");
+    const playerStatus = document.getElementById("playerStatus");
+
+    playToggleBtn.addEventListener("click", async () => {
+      try {
+        if (bgAudio.paused) {
+          await bgAudio.play();
+          playToggleBtn.textContent = "⏸ إيقاف مؤقت";
+          playerStatus.textContent = "شغالة دلوقتي.. ♥";
+        } else {
+          bgAudio.pause();
+          playToggleBtn.textContent = "▶ تشغيل الأغنية";
+          playerStatus.textContent = "تم الإيقاف المؤقت";
         }
-        typeIntro();
+      } catch (err) {
+        playerStatus.textContent = "تأكدي من وجود ملف maksab-omry.m4a بجانب index.html";
+      }
+    });
 
-        // التنقل بين الشاشات
-        function goToPasswordScreen() {
-            document.getElementById("screen-intro").style.display = "none";
-            document.getElementById("screen-password").style.display = "block";
-        }
+    // عداد مدة الارتباط من 2/12/2026
+    (function initLoveCounter() {
+      const startDate = new Date(2026, 11, 2, 0, 0, 0);
 
-        function goToIntroScreen() {
-            document.getElementById("screen-password").style.display = "none";
-            document.getElementById("screen-intro").style.display = "block";
-        }
+      const elYears = document.getElementById("cnt-years");
+      const elDays = document.getElementById("cnt-days");
+      const elHours = document.getElementById("cnt-hours");
+      const elMinutes = document.getElementById("cnt-minutes");
+      const elSeconds = document.getElementById("cnt-seconds");
 
-        function togglePasswordVisibility() {
-            const input = document.getElementById("password-input");
-            input.type = input.type === "password" ? "text" : "password";
-        }
+      function pad(num) {
+        return String(num).padStart(2, "0");
+      }
 
-        function checkPassword() {
-            const val = document.getElementById("password-input").value.trim();
-            const err = document.getElementById("error-msg");
-            if (val.toLowerCase() === SECRET_PASSWORD.toLowerCase()) {
-                err.style.display = "none";
-                document.getElementById("screen-password").style.display = "none";
-                document.getElementById("screen-gift").style.display = "block";
-                startGiftTypewriter();
-            } else {
-                err.style.display = "block";
-            }
-        }
+      function updateCounter() {
+        const now = new Date();
+        let diffSeconds = Math.floor((now - startDate) / 1000);
+        if (diffSeconds < 0) diffSeconds = 0;
 
-        document.getElementById("password-input").addEventListener("keypress", function(e) {
-            if (e.key === "Enter") checkPassword();
-        });
+        const secInMin = 60;
+        const secInHour = 60 * secInMin;
+        const secInDay = 24 * secInHour;
+        const secInYear = 365 * secInDay;
 
-        let giftStarted = false;
-        const giftChars = Array.from(GIFT_MESSAGE);
-        function startGiftTypewriter() {
-            if (giftStarted) return;
-            giftStarted = true;
-            let idx = 0;
-            const target = document.getElementById("gift-typed-message");
-            function step() {
-                if (idx < giftChars.length) {
-                    target.textContent += giftChars[idx];
-                    idx++;
-                    setTimeout(step, 34);
-                }
-            }
-            step();
-        }
+        const years = Math.floor(diffSeconds / secInYear);
+        diffSeconds %= secInYear;
 
-        // مشغل الأغنية
-        const music = document.getElementById("bg-music");
-        const btnIcon = document.getElementById("btn-icon");
-        const btnText = document.getElementById("btn-text");
-        const disc = document.getElementById("disc");
-        const songStatus = document.getElementById("song-status");
-        let isPlaying = false;
+        const days = Math.floor(diffSeconds / secInDay);
+        diffSeconds %= secInDay;
 
-        function toggleMusic() {
-            if (isPlaying) {
-                music.pause();
-                btnIcon.textContent = "▶️";
-                btnText.textContent = "تشغيل الأغنية";
-                disc.classList.remove("disc-spinning");
-                songStatus.textContent = "الأغنية متوقفة مؤقتاً";
-            } else {
-                music.play().then(() => {
-                    btnIcon.textContent = "⏸️";
-                    btnText.textContent = "إيقاف مؤقت";
-                    disc.classList.add("disc-spinning");
-                    songStatus.textContent = "شغالة دلوقتي.. ❤️";
-                }).catch(() => {
-                    songStatus.textContent = "تأكد من وجود ملف maksab-omry.m4a بجانب الصفحة";
-                });
-            }
-            isPlaying = !isPlaying;
-        }
+        const hours = Math.floor(diffSeconds / secInHour);
+        diffSeconds %= secInHour;
 
-        // تكبير الصور
-        function openLightbox(src) {
-            document.getElementById("lightbox-img").src = src;
-            document.getElementById("lightbox").style.display = "flex";
-        }
+        const minutes = Math.floor(diffSeconds / secInMin);
+        const seconds = diffSeconds % secInMin;
 
-        function closeLightbox() {
-            document.getElementById("lightbox").style.display = "none";
-        }
-    </script>
+        if (elYears) elYears.textContent = pad(years);
+        if (elDays) elDays.textContent = pad(days);
+        if (elHours) elHours.textContent = pad(hours);
+        if (elMinutes) elMinutes.textContent = pad(minutes);
+        if (elSeconds) elSeconds.textContent = pad(seconds);
+      }
+
+      updateCounter();
+      setInterval(updateCounter, 1000);
+    })();
+
+    // تكبير الصور
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+
+    document.querySelectorAll(".photo-card img").forEach((img) => {
+      img.addEventListener("click", () => {
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightbox.classList.add("open");
+      });
+    });
+
+    document.getElementById("lightboxClose").addEventListener("click", () => {
+      lightbox.classList.remove("open");
+    });
+
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) {
+        lightbox.classList.remove("open");
+      }
+    });
+  </script>
 </body>
 </html>
